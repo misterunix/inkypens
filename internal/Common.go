@@ -71,7 +71,7 @@ var schemapens = `CREATE TABLE pens (
 	location text NOT NULL,
 	description text NOT NULL,
 	inked boolean NOT NULL,
-	ink_id integer NOT NULL,
+	ink_id integer NOT NULL
     );`
 
 var schemainks = `CREATE TABLE inks (
