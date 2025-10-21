@@ -1,7 +1,7 @@
 app/binaries/linux/amd64/*
 app/binaries/linux/arm64/*
 app/binaries/windows/*
-app/binaries/mac/*
+app/binaries/darwin/*
 
 *.db
 *.csv

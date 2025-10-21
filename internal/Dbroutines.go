@@ -1,6 +1,8 @@
 package internal
 
 import (
+	"errors"
+
 	"github.com/jmoiron/sqlx"
 )
 
@@ -38,20 +40,20 @@ func PingDB() error {
 func CheckTables() error {
 
 	// execute and check pens table
-	_, err := Sql.DB.Exec(schemapens)
+	_, err := Sql.DB.Exec(checkpenstable)
 	if err != nil {
 		_, err := Sql.DB.Exec(schemapens)
 		if err != nil {
-			return err // return if still error
+			return errors.New(schemapens + "\n" + err.Error()) // return if still error
 		}
 	}
 
 	// execute and check inks table
-	_, err = Sql.DB.Exec(schemainks)
+	_, err = Sql.DB.Exec(checkinkstable)
 	if err != nil {
 		_, err := Sql.DB.Exec(schemainks)
 		if err != nil {
-			return err // return if still error
+			return errors.New(schemainks + "\n" + err.Error()) // return if still error
 		}
 	}
 	return nil
