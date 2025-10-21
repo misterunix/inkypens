@@ -1,0 +1,11 @@
+app/binaries/linux/amd64/*
+app/binaries/linux/arm64/*
+app/binaries/windows/*
+app/binaries/mac/*
+
+*.db
+*.csv
+*.log
+*.tmp
+
+!*.md
