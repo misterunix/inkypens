@@ -2,6 +2,7 @@ package main
 
 import (
 	_ "embed"
+	"flag"
 	"fmt"
 	"inkypens/internal"
 	"os"
@@ -16,6 +17,10 @@ func main() {
 	fmt.Println("Version:", internal.VERSION)
 	fmt.Println("Copyright:", internal.APP_COPYRIGHT)
 	fmt.Println("Author:", internal.APP_AUTHOR)
+
+	var drop bool = false
+	flag.BoolVar(&drop, "drop", false, "Drop existing tables in the database")
+	flag.Parse()
 
 	// temporary code for now
 	internal.Sql.DBPath = "./data"
@@ -33,5 +38,26 @@ func main() {
 	defer internal.CloseDB()
 
 	fmt.Println("Database initialized successfully at", internal.Sql.DBFullPath)
+
+	if drop {
+		err = internal.DropTables()
+		if err != nil {
+			fmt.Println("Error dropping tables:", err)
+			return
+		}
+		err := internal.CheckTables()
+		if err != nil {
+			fmt.Println("Error checking/creating tables:", err)
+			return
+		}
+		fmt.Println("Tables dropped and recreated successfully.")
+	} else {
+		err := internal.CheckTables()
+		if err != nil {
+			fmt.Println("Error checking/creating tables:", err)
+			return
+		}
+		fmt.Println("Tables checked/created successfully.")
+	}
 
 }

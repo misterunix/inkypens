@@ -1,0 +1,70 @@
+package internal
+
+import (
+	"github.com/jmoiron/sqlx"
+)
+
+func InitDB(dataSourceName string) error {
+	var err error
+
+	pragma := "?_pragma=foreign_keys(1)&_journal_mode=WAL&synchronous=NORMAL"
+	dsn := dataSourceName + pragma
+
+	Sql.DB, err = sqlx.Open("sqlite", dsn)
+	if err != nil {
+		return err
+	}
+	return PingDB()
+}
+
+func CloseDB() error {
+	err := Sql.DB.Close()
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func PingDB() error {
+	err := Sql.DB.Ping()
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// checktables ensures that the required tables exist in the database
+// and creates them if they do not exist.
+func CheckTables() error {
+
+	// execute and check pens table
+	_, err := Sql.DB.Exec(schemapens)
+	if err != nil {
+		_, err := Sql.DB.Exec(schemapens)
+		if err != nil {
+			return err // return if still error
+		}
+	}
+
+	// execute and check inks table
+	_, err = Sql.DB.Exec(schemainks)
+	if err != nil {
+		_, err := Sql.DB.Exec(schemainks)
+		if err != nil {
+			return err // return if still error
+		}
+	}
+	return nil
+}
+
+func DropTables() error {
+	_, err := Sql.DB.Exec("DROP TABLE IF EXISTS pens;")
+	if err != nil {
+		return err
+	}
+	_, err = Sql.DB.Exec("DROP TABLE IF EXISTS inks;")
+	if err != nil {
+		return err
+	}
+	return nil
+}
