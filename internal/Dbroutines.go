@@ -2,6 +2,7 @@ package internal
 
 import (
 	"errors"
+	"fmt"
 
 	"github.com/jmoiron/sqlx"
 )
@@ -73,6 +74,7 @@ func CheckTables() error {
 }
 
 func DropTables() error {
+	fmt.Println("Dropping existing tables...")
 	_, err := Sql.DB.Exec("DROP TABLE IF EXISTS pens;")
 	if err != nil {
 		return err
