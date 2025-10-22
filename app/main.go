@@ -12,6 +12,9 @@ import (
 //go:embed templates/penview.html
 var penviewTemplate string
 
+//go:embed templates/w3.css
+var w3css string
+
 func main() {
 	fmt.Println("Hello, Inkypens!")
 	fmt.Println("Version:", internal.VERSION)
@@ -59,5 +62,7 @@ func main() {
 		}
 		fmt.Println("Tables checked/created successfully.")
 	}
+
+	webserver()
 
 }
