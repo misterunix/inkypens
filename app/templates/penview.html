@@ -2,28 +2,14 @@
 <html>
 
 <head>
-  <title>W3.CSS</title>
+  <title>InkyPens - Pens</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="w3.css">
+  <link rel="stylesheet" href="/css/w3.css">
   <style>
-    html {
-      font-size: 16px;
-    }
 
-    h2 {
-      font-size: 2.0rem;
-      /* 2.5 * 16px = 40px */
-    }
 
-    h3 {
-      font-size: 1.5rem;
-      /* 2.5 * 16px = 40px */
-    }
 
-    a {
-      font-size: 1.1rem;
-      /* 2.5 * 16px = 40px */
-    }
+
 
     button {
       font-size: 1.0rem;
@@ -36,11 +22,10 @@
 
   <div class="w3-container">
     <h2>Pen List</h2>
-    <p class="w3-large">Try to resize the window!</p>
   </div>
 
   <div class="w3-row w3-border">
-    <div class="w3-half w3-container w3-blue-grey">
+    <div class="w3-quarter w3-container w3-blue-grey">
       <h2>Pen</h2>
     </div>
     <div class="w3-quarter w3-container w3-blue-grey">
@@ -49,12 +34,15 @@
     <div class="w3-quarter w3-container w3-blue-grey">
       <h2>&nbsp;</h2>
     </div>
+        <div class="w3-quarter w3-container w3-blue-grey">
+      <h2>&nbsp;</h2>
+    </div>
   </div>
 
   <form id="pens">
 
     <div>
-      <div class="w3-half w3-container">
+      <div class="w3-quarter w3-container">
         <h3>Jinhao 10 Black &lt;F&gt;</h3>
       </div>
       <div class="w3-quarter w3-container">
@@ -65,9 +53,14 @@
           <a href="pens?edit&1">Edit</a>
         </h3>
       </div>
+       <div class="w3-quarter w3-container">
+        <h3>
+          <a href="pens?edit&1">future</a>
+        </h3>
+      </div>
     </div>
     <div>
-      <div class="w3-half w3-container w3-light-blue">
+      <div class="w3-quarter w3-container w3-light-blue">
         <h3>Jinhao 1935 White &lt;F&gt;</h3>
       </div>
       <div class="w3-quarter w3-container w3-light-blue">
@@ -76,6 +69,11 @@
       <div class="w3-quarter w3-container w3-light-blue">
         <h3>
           <a href="pens?edit&2">Edit</a>
+        </h3>
+      </div>
+            <div class="w3-quarter w3-container w3-light-blue">
+        <h3>
+          <a href="pens?edit&2">future</a>
         </h3>
       </div>
     </div>

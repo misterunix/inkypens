@@ -2,6 +2,7 @@ package internal
 
 import (
 	"errors"
+	"fmt"
 
 	"github.com/jmoiron/sqlx"
 )
@@ -40,8 +41,14 @@ func PingDB() error {
 func CheckTables() error {
 
 	// execute and check pens table
-	_, err := Sql.DB.Exec(checkpenstable)
+	sr, err := Sql.DB.Query(checkpenstable)
 	if err != nil {
+		return err
+	}
+	defer sr.Close()
+
+	// if no rows, table does not exist, create it
+	if !sr.Next() {
 		_, err := Sql.DB.Exec(schemapens)
 		if err != nil {
 			return errors.New(schemapens + "\n" + err.Error()) // return if still error
@@ -49,17 +56,25 @@ func CheckTables() error {
 	}
 
 	// execute and check inks table
-	_, err = Sql.DB.Exec(checkinkstable)
+	sr2, err := Sql.DB.Query(checkinkstable)
 	if err != nil {
+		return err
+	}
+	defer sr2.Close()
+
+	// if no rows, table does not exist, create it
+	if !sr2.Next() {
 		_, err := Sql.DB.Exec(schemainks)
 		if err != nil {
 			return errors.New(schemainks + "\n" + err.Error()) // return if still error
 		}
 	}
+
 	return nil
 }
 
 func DropTables() error {
+	fmt.Println("Dropping existing tables...")
 	_, err := Sql.DB.Exec("DROP TABLE IF EXISTS pens;")
 	if err != nil {
 		return err
