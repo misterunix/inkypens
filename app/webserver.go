@@ -6,6 +6,7 @@ import (
 	"net/http"
 )
 
+// start web server
 func webserver() {
 
 	mux := http.NewServeMux()
@@ -21,11 +22,13 @@ func webserver() {
 
 }
 
+// CSS handler
 func cssHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/css")
 	fmt.Fprint(w, w3css)
 }
 
+// main pen view handler
 func penViewHandler(w http.ResponseWriter, r *http.Request) {
 	//fmt.Fprintf(w, "Pen View Page - Under Construction")
 	tmpl, err := template.New("name").Parse(penviewTemplate)
@@ -40,6 +43,8 @@ func penViewHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 }
+
+// main ink view handler
 func inkViewHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "Ink View Page - Under Construction")
 }

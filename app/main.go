@@ -63,6 +63,7 @@ func main() {
 		fmt.Println("Tables checked/created successfully.")
 	}
 
+	// start the web server
 	webserver()
 
 }
